@@ -1,8 +1,8 @@
 # 🎮 Game Makers: Build Two Games with Python & PyGame
 
-**Ages 10-16 · no experience needed · 14 sessions × 2 hours = 28 hours · two finished games**
+**Ages 10-16 · no experience needed · 13 sessions × 2 hours = 26 hours · two finished games**
 
-This is the reworked version of the original "PyGame Formation v2". It keeps what worked (two real games, self-made art, level maps, break-it-on-purpose) and fixes what didn't (a Session 1 with nine concepts, a doubled pace, nothing offline, no help with errors, no way to check understanding). The reasoning is in `../ramzi_report.md`.
+This is the reworked version of the original "PyGame Formation v2". It keeps what worked (two real games, self-made art, level maps, break-it-on-purpose) and fixes what didn't (a Session 1 with nine concepts, a doubled pace, nothing offline, no help with errors, no way to check understanding).
 
 ## What kids build
 
@@ -37,7 +37,7 @@ Run from inside `code/`: the games look for the `assets/` folder next to them. (
 
 ## One course for everyone
 
-Every student, whatever their age, follows the same 14 sessions from `sessions/S00_Setup.md`. The difference between a 10-year-old and a 16-year-old is handled *inside* each session, not by splitting the class:
+Every student, whatever their age, follows the same 13 sessions from `sessions/S00_Setup.md`. The difference between a 10-year-old and a 16-year-old is handled *inside* each session, not by splitting the class:
 
 - **Everyone types in small steps** (3-5 lines, then run) and predicts before running.
 - **Tiered challenges** (⭐ / ⭐⭐ / ⭐⭐⭐) in "Make it yours": each student goes as far as they can.
@@ -52,8 +52,7 @@ Everyone ends at the same two games and trades them on arcade day.
 |---|---|---|---|---|
 | 0 | Setup (30 min) | install, run | A window that opens | `S00_Setup.md` |
 | 1 | Talk to the Computer | `print`, strings, variables | My Info Card | `S01_Talk_to_the_Computer.md` |
-| 2 | Ask & Decide | `input`, `int()`, `if/elif/else` | Rocket Quiz | `S02_Ask_and_Decide.md` |
-| 3 | Repeat & Create | `for`, `while`, `random` | Guess the Number | `S03_Repeat_and_Create.md` |
+| 2 | Build a Real Game | `int()`, `random`, `while` (after Session 1 covered variables, loops, conditions, `input`) | Guess the Number | `S02_Build_a_Real_Game.md` |
 | 4 | Your First Window | game loop, colours, mouse | A window that follows you | `S04_Your_First_Window.md` |
 | 5 | Where Is Everything? | coordinates, `Rect`, shapes | A ship on screen | `S05_Where_Is_Everything.md` |
 | 6 | Move the Ship | held keys, boundaries | A ship that flies | `S06_Move_the_Ship.md` |
@@ -86,7 +85,7 @@ Need to fit 20 hours? See "The 20-hour version" in `TEACHER_GUIDE.md`.
 
 | Original | Now | Why |
 |---|---|---|
-| Session 1 = 9 concepts | Sessions 1-3, three ideas each | Beginners need time per idea |
+| Session 1 = 9 concepts | Sessions 1-2, three ideas each (Session 1 covers the basics, Session 2 builds a real game) | Beginners need time per idea |
 | Sessions 1-5 at double pace | Python + Space Defender over Sessions 1-11 | Pace matches the learner |
 | One pace for "10-16" | One course, with tiered challenges, catch-up starters and stretch ideas | A 10-year-old and a 16-year-old move at different speeds, but can share one class |
 | Nothing away from the screen | Hook in every session | Physical → picture → code |

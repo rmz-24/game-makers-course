@@ -1,7 +1,7 @@
 # ==================================================================
-#  GAME MAKERS  -  SESSION 3: Repeat & Create
+#  GAME MAKERS  -  SESSION 2: Build a Real Game & Create
 #  New ideas: for loop, while loop, random
-#  RUN IT:  python s03_guess_the_number.py
+#  RUN IT:  python s02_guess_the_number.py
 # ==================================================================
 
 import random

@@ -72,8 +72,8 @@ If you only have 10 × 2 hours, **and** the group is mostly 13+ or has coded bef
 
 | # | Sessions combined | Cut / shorten |
 |---|---|---|
-| 1 | S0 + S1 + S2 | Skip the Robot hook; do input + if in 10 minutes |
-| 2 | S3 + S4 | Skip the number game's ⭐⭐⭐; go straight to the window |
+| 1 | S0 + S1 | Skip the Robot hook |
+| 2 | S2 + S4 | Skip the number game's ⭐⭐⭐; go straight to the window |
 | 3 | S5 + S6 | Skip graph-paper treasure maps |
 | 4 | S7 + S8 | Skip the "Make it yours" for S7 |
 | 5 | S9 | Full |
@@ -90,7 +90,7 @@ This is still tighter than the original's pace was meant to be. Prefer 14 sessio
 ### Every session: Show me
 Each session file ends with a 3-point checklist. Ask the child to run their game and explain one line out loud. 60 seconds per child. Keep your own class list with a tick per session so you can see who needs a catch-up, but there is no chart or reward to hand out: the working game is the reward.
 
-### Block 1 mini-quiz (end of S3; 5 minutes; pass = 4/5)
+### Block 1 mini-quiz (end of S2; 5 minutes; pass = 4/5)
 
 | # | Question | Answer |
 |---|---|---|

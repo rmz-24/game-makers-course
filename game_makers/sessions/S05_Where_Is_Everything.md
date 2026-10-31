@@ -65,7 +65,7 @@ A polygon is a list of corner points. The nose tip is *above* the box, so we **s
 enemy = pygame.Rect(200, 120, 40, 40)
 laser = pygame.Rect(player.centerx - 3, 350, 6, 18)
 ```
-Draw them in RED and YELLOW. Then a row of stars with a loop (callback to Session 3!):
+Draw them in RED and YELLOW. Then a row of stars with a loop (callback to Session 2!):
 ```python
     for i in range(8):
         pygame.draw.circle(screen, WHITE, (60 + i * 100, 50), 2)

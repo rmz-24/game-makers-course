@@ -19,7 +19,7 @@ A 10-year-old and a 16-year-old will move at different speeds. Handle that *insi
 | Student | What they do in the build blocks |
 |---|---|
 | Keeping up | Types every line in small steps (3-5 lines, then run) and does the ⭐ and ⭐⭐ challenges |
-| Falling behind | Opens the session's `_starter` file (Sessions 6-14) and fills in the blanks, or runs the previous answer file and rejoins at the next step |
+| Falling behind | Opens the session's `_starter` file (Sessions 5-13) and fills in the blanks, or runs the previous answer file and rejoins at the next step |
 | Finishing early | Takes the ⭐⭐⭐ challenge, then the **Stretch** idea in the session's teacher notes |
 
 **Pair work:** pair a faster student with a slower one as "driver and navigator": the slower one types, the faster one explains. Rotate every 10 minutes. Make sure the faster one doesn't take the keyboard.
@@ -60,11 +60,11 @@ A 10-year-old and a 16-year-old will move at different speeds. Handle that *insi
 | Situation | Do this |
 |---|---|
 | Half the room is stuck at minute 70 | Stop. Re-teach in a new way (hook again, or a drawing). Skip the third idea and the ⭐⭐ challenge. |
-| A child is far behind | Give them the answer file for the *previous* session, ask them to run it and change two numbers, then join the group at the next step. From Session 6, the `_starter` file for *this* session is a gentler way back in: it has the lesson's code with a few blanks to fill. |
+| A child is far behind | Give them the answer file for the *previous* session, ask them to run it and change two numbers, then join the group at the next step. From Session 5, the `_starter` file for *this* session is a gentler way back in: it has the lesson's code with a few blanks to fill. |
 | A child is far ahead | Give the ⭐⭐⭐ challenge. Ask them to help a neighbour *without typing for them*. |
 | A child is absent | They start from the previous `code/sXX_*.py` file. Nothing is missed since every session ends with a file that runs. |
 | A session overruns | Cut "Make it yours" length, never the hook or "Show me". |
-| S13 (platforms) overruns | Fine, expected. Use the 5 spare minutes of S14's warm-up. Give them `solids` code as a copy-paste block. |
+| S12 (platforms) overruns | Fine, expected. Use the 5 spare minutes of S13's warm-up. Give them `solids` code as a copy-paste block. |
 
 ## 5. The 20-hour version (experienced groups only)
 
@@ -73,17 +73,17 @@ If you only have 10 × 2 hours, **and** the group is mostly 13+ or has coded bef
 | # | Sessions combined | Cut / shorten |
 |---|---|---|
 | 1 | S0 + S1 | Skip the Robot hook |
-| 2 | S2 + S4 | Skip the number game's ⭐⭐⭐; go straight to the window |
-| 3 | S5 + S6 | Skip graph-paper treasure maps |
-| 4 | S7 + S8 | Skip the "Make it yours" for S7 |
-| 5 | S9 | Full |
-| 6 | S10 + S11 | Parallax OR explosions as a bonus |
-| 7 | S12 | Full: give it room |
-| 8 | S13 | Full |
-| 9 | S14 (without arcade) | Camera + win only |
+| 2 | S2 + S3 | Skip the number game's ⭐⭐⭐; go straight to the window |
+| 3 | S4 + S5 | Skip graph-paper treasure maps |
+| 4 | S6 + S7 | Skip the "Make it yours" for S6 |
+| 5 | S8 | Full |
+| 6 | S9 + S10 | Parallax OR explosions as a bonus |
+| 7 | S11 | Full: give it room |
+| 8 | S12 | Full |
+| 9 | S13 (without arcade) | Camera + win only |
 | 10 | Catch-up + arcade day | Showcase both games |
 
-This is still tighter than the original's pace was meant to be. Prefer 14 sessions.
+This is still tighter than the original's pace was meant to be. Prefer 13 sessions.
 
 ## 6. Assessment: light, frequent, kind
 
@@ -102,10 +102,10 @@ Each session file ends with a 3-point checklist. Ask the child to run their game
 
 For a 10-year-old who reads slowly, ask the questions out loud and accept spoken answers.
 
-### End of Space Defender (S11): the change-request test
+### End of Space Defender (S10): the change-request test
 Give each child a copy of their game and a card: *"Make the enemies faster, the ship a different colour/picture, and give the player 5 lives."* Pass = done unaided in 10 minutes. This shows they can **read their own code**, the true skill.
 
-### Final (S14): level + explain
+### Final (S13): level + explain
 They play through their own level and explain: *"What makes the hero fall? What makes the camera follow?"*
 
 ### What to look for (rubric, 3 levels)
@@ -139,7 +139,7 @@ They play through their own level and explain: *"What makes the hero fall? What 
 | Projector with big font | room |
 | Index cards, sticky notes, masking tape, graph paper | class |
 | Tennis ball, cardboard boxes, cardboard frame | class |
-| Headphones (for S11) | optional |
+| Headphones (for S10) | optional |
 | Printed `TROUBLESHOOTING.md`, cheat cards | child |
 | A spare machine that can run the finished games | teacher |
 
@@ -151,19 +151,19 @@ They play through their own level and explain: *"What makes the hero fall? What 
 
 ## 9. Answer key for the catch-up starters
 
-The `_starter` files (Sessions 6-14) are for anyone who has fallen behind or missed a session: they hold the session's full code with a few words replaced by `____`. The answer is whatever the matching `sXX_*.py` file has on that line (the starter is generated from it).
+The `_starter` files (Sessions 5-13) are for anyone who has fallen behind or missed a session: they hold the session's full code with a few words replaced by `____`. The answer is whatever the matching `sXX_*.py` file has on that line (the starter is generated from it).
 
 | Starter | Blanks → answers |
 |---|---|
-| `s06_..._starter.py` | `LEFT`, `-` · `RIGHT`, `+` |
-| `s07_..._starter.py` | `append` · `-` |
-| `s08_..._starter.py` | any number (the model uses `40`) · `colliderect` · `+` |
-| `s09_..._starter.py` | `-` · `0` · `True` |
-| `s10_..._starter.py` | `path` · any number (model: `6`) · `ship_frames` |
-| `s11_..._starter.py` | small number (model: `1`) · bigger number (model: `3`) · decimal (model: `0.25`) |
-| `s12_..._starter.py` | `1` (model) · `-16` (model) · `+` · `+` |
-| `s13_..._starter.py` | `left` (twice, the comment too) · `True` · `top` and `True` |
-| `s14_..._starter.py` | `WIDTH // 2` · `-` · `0` |
+| `s05_..._starter.py` | `LEFT`, `-` · `RIGHT`, `+` |
+| `s06_..._starter.py` | `append` · `-` |
+| `s07_..._starter.py` | any number (the model uses `40`) · `colliderect` · `+` |
+| `s08_..._starter.py` | `-` · `0` · `True` |
+| `s09_..._starter.py` | `path` · any number (model: `6`) · `ship_frames` |
+| `s10_..._starter.py` | small number (model: `1`) · bigger number (model: `3`) · decimal (model: `0.25`) |
+| `s11_..._starter.py` | `1` (model) · `-16` (model) · `+` · `+` |
+| `s12_..._starter.py` | `left` (twice, the comment too) · `True` · `top` and `True` |
+| `s13_..._starter.py` | `WIDTH // 2` · `-` · `0` |
 
 *Several blanks accept a range of values. If the game runs and the child can say what they changed, it's a pass.*
 
@@ -184,8 +184,8 @@ The `_starter` files (Sessions 6-14) are for anyone who has fallen behind or mis
 
 - **Home practice:** repaint any PNG in `assets/`; design a Coin Quest level on graph paper; add a feature from "What next?".
 - **Next steps:** classes and objects, a third game, a level editor, a title screen and menu, sharing the game (PyInstaller).
-- **Parents' note** to send home after S4: "Your child is learning to build real games in Python. They can show you each finished game. Encourage them to explain how it works, not just play it."
-- **For the fastest students:** point them at the official PyGame docs and at `pygame-ce`'s examples; many are ready for classes and a third game straight after S14.
+- **Parents' note** to send home after S3: "Your child is learning to build real games in Python. They can show you each finished game. Encourage them to explain how it works, not just play it."
+- **For the fastest students:** point them at the official PyGame docs and at `pygame-ce`'s examples; many are ready for classes and a third game straight after S13.
 
 ## 12. Verification notes (for the curious)
 

@@ -119,7 +119,7 @@ Delete the DEBUG line. Compare with `code/s02_guess_the_number.py`.
 - **Pacing:** if the full game isn't done by minute 85, skip Step 3 as a separate run and go straight to Step 4. If it is done early, move to "Make it yours" and let fast kids add tries limits.
 - **Stretch (for anyone ahead):** make the computer guess *your* number. Why is "always guess the middle" the best strategy? Or add a quiz round before the game with `input()` and `if`.
 - **Common stumbles:** forgetting `int`, `if x = 5`, mixing tabs and spaces, infinite loops (teach the Stop button *now*), indentation after the `while` line.
-- **Next session:** Session 4, Your First Window. Run `code/s04_my_first_window.py` and check the window opens on every machine.
+- **Next session:** Session 3, Your First Window. Run `code/s03_my_first_window.py` and check the window opens on every machine.
 
 ## 📇 Cheat card
 ```

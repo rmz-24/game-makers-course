@@ -22,7 +22,7 @@ Installing software is the most boring way to lose 40 minutes with a room of 8-y
 | 0-5 | "What is a program?" Ask the room what they think is inside a game. Collect answers on the board. |
 | 5-15 | Open Thonny. Tour it: the editor (where we write), the Shell (where answers appear), the green ▶ button. |
 | 15-25 | Run the test program below. Fix anyone who sees red text. |
-| 25-30 | Run `s14_coin_quest.py` on the projector: "In 28 hours, you will have built this." |
+| 25-30 | Run `s13_coin_quest.py` on the projector: "In 26 hours, you will have built this." |
 
 ## 🛠️ Test program
 
@@ -43,7 +43,7 @@ Press ▶. You should see `PyGame works!` in the Shell. No window is expected; i
 
 ## ✅ Show me
 - [ ] The test prints "PyGame works!".
-- [ ] You can open `s14_coin_quest.py`, press ▶, and play.
+- [ ] You can open `s13_coin_quest.py`, press ▶, and play.
 - [ ] You can find the Shell and the editor and say which is which.
 
 ## 🧑‍🏫 Teacher notes

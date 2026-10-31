@@ -8,8 +8,8 @@ This is the reworked version of the original "PyGame Formation v2". It keeps wha
 
 | Game | Sessions | What it is |
 |---|---|---|
-| 🚀 **Space Defender** | 4-11 | A space shooter: move, shoot, score, lives, art, animation, explosions, sound |
-| 🪙 **Coin Quest** | 12-14 | A platformer: gravity, jumping, a level made of letters, a scrolling camera, 12 coins to collect |
+| 🚀 **Space Defender** | 3-10 | A space shooter: move, shoot, score, lives, art, animation, explosions, sound |
+| 🪙 **Coin Quest** | 11-13 | A platformer: gravity, jumping, a level made of letters, a scrolling camera, 12 coins to collect |
 
 ## Folder map
 
@@ -18,7 +18,7 @@ README.md              you are here
 TEACHER_GUIDE.md       how to run the course: pacing, assessment, answers
 TROUBLESHOOTING.md     read-an-error guide + the 15 most common mistakes (hand this to kids!)
 GLOSSARY.md            every word in one sentence
-sessions/              one file per session (S00 setup, S01 ... S14)
+sessions/              one file per session (S00 setup, S01 ... S13)
 code/                  the answer files (checkpoints), the fill-in-the-blank catch-up starters,
                        make_assets.py and the assets/ folder (art + 2 sounds)
 ```
@@ -28,8 +28,8 @@ code/                  the answer files (checkpoints), the fill-in-the-blank cat
 ```bash
 pip install pygame          # if PNGs fail to load, use:  pip install pygame-ce
 cd code
-python s14_coin_quest.py    # try the finished platformer
-python s11_space_defender_final.py
+python s13_coin_quest.py    # try the finished platformer
+python s10_space_defender_final.py
 ```
 
 Run from inside `code/`: the games look for the `assets/` folder next to them. (Thonny does this automatically.)
@@ -41,7 +41,7 @@ Every student, whatever their age, follows the same 13 sessions from `sessions/S
 
 - **Everyone types in small steps** (3-5 lines, then run) and predicts before running.
 - **Tiered challenges** (⭐ / ⭐⭐ / ⭐⭐⭐) in "Make it yours": each student goes as far as they can.
-- **Catch-up starters** (fill-in-the-blank files, Sessions 6-14) for anyone who falls behind or misses a session.
+- **Catch-up starters** (fill-in-the-blank files, Sessions 5-13) for anyone who falls behind or misses a session.
 - **Stretch ideas** in each session's teacher notes for anyone who finishes early.
 
 Everyone ends at the same two games and trades them on arcade day.
@@ -53,17 +53,17 @@ Everyone ends at the same two games and trades them on arcade day.
 | 0 | Setup (30 min) | install, run | A window that opens | `S00_Setup.md` |
 | 1 | Talk to the Computer | `print`, strings, variables | My Info Card | `S01_Talk_to_the_Computer.md` |
 | 2 | Build a Real Game | `int()`, `random`, `while` (after Session 1 covered variables, loops, conditions, `input`) | Guess the Number | `S02_Build_a_Real_Game.md` |
-| 4 | Your First Window | game loop, colours, mouse | A window that follows you | `S04_Your_First_Window.md` |
-| 5 | Where Is Everything? | coordinates, `Rect`, shapes | A ship on screen | `S05_Where_Is_Everything.md` |
-| 6 | Move the Ship | held keys, boundaries | A ship that flies | `S06_Move_the_Ship.md` |
-| 7 | Pew Pew! | lists, `KEYDOWN`, clean-up | A ship that shoots | `S07_Pew_Pew.md` |
-| 8 | Enemies & Collisions | random spawn, timer, `colliderect` | Enemies that fall and die | `S08_Enemies_and_Collisions.md` |
-| 9 | Score, Lives, Game Over | text, lives, game state, restart | **Space Defender v1** | `S09_Score_Lives_Game_Over.md` |
-| 10 | Pictures & Animation | `image.load`, `blit`, flip-books | The game with real art | `S10_Pictures_and_Animation.md` |
-| 11 | Juice It Up | parallax, explosions, sound | **Space Defender, final** | `S11_Juice_It_Up.md` |
-| 12 | Gravity & Jumping | velocity, gravity, jump | A hero who jumps | `S12_Gravity_and_Jumping.md` |
-| 13 | Platforms & the Golden Rule | letter-maps, one-axis collision, flip | A level you designed | `S13_Platforms.md` |
-| 14 | Coins, Camera & Showcase | collectables, camera, win | **Coin Quest** + arcade day | `S14_Coins_Camera_Showcase.md` |
+| 3 | Your First Window | game loop, colours, mouse | A window that follows you | `S03_Your_First_Window.md` |
+| 4 | Where Is Everything? | coordinates, `Rect`, shapes | A ship on screen | `S04_Where_Is_Everything.md` |
+| 5 | Move the Ship | held keys, boundaries | A ship that flies | `S05_Move_the_Ship.md` |
+| 6 | Pew Pew! | lists, `KEYDOWN`, clean-up | A ship that shoots | `S06_Pew_Pew.md` |
+| 7 | Enemies & Collisions | random spawn, timer, `colliderect` | Enemies that fall and die | `S07_Enemies_and_Collisions.md` |
+| 8 | Score, Lives, Game Over | text, lives, game state, restart | **Space Defender v1** | `S08_Score_Lives_Game_Over.md` |
+| 9 | Pictures & Animation | `image.load`, `blit`, flip-books | The game with real art | `S09_Pictures_and_Animation.md` |
+| 10 | Juice It Up | parallax, explosions, sound | **Space Defender, final** | `S10_Juice_It_Up.md` |
+| 11 | Gravity & Jumping | velocity, gravity, jump | A hero who jumps | `S11_Gravity_and_Jumping.md` |
+| 12 | Platforms & the Golden Rule | letter-maps, one-axis collision, flip | A level you designed | `S12_Platforms.md` |
+| 13 | Coins, Camera & Showcase | collectables, camera, win | **Coin Quest** + arcade day | `S13_Coins_Camera_Showcase.md` |
 
 Total: Python 6 h · Space Defender with shapes 12 h · with art 4 h · Coin Quest 6 h = **28 h**.
 Need to fit 20 hours? See "The 20-hour version" in `TEACHER_GUIDE.md`.
@@ -86,7 +86,7 @@ Need to fit 20 hours? See "The 20-hour version" in `TEACHER_GUIDE.md`.
 | Original | Now | Why |
 |---|---|---|
 | Session 1 = 9 concepts | Sessions 1-2, three ideas each (Session 1 covers the basics, Session 2 builds a real game) | Beginners need time per idea |
-| Sessions 1-5 at double pace | Python + Space Defender over Sessions 1-11 | Pace matches the learner |
+| Sessions 1-5 at double pace | Python + Space Defender over Sessions 1-10 | Pace matches the learner |
 | One pace for "10-16" | One course, with tiered challenges, catch-up starters and stretch ideas | A 10-year-old and a 16-year-old move at different speeds, but can share one class |
 | Nothing away from the screen | Hook in every session | Physical → picture → code |
 | No error help | `TROUBLESHOOTING.md`, taught in Session 1 | Red text is the #1 reason kids quit |
@@ -97,7 +97,7 @@ Need to fit 20 hours? See "The 20-hour version" in `TEACHER_GUIDE.md`.
 | Coin Quest map | New map, checked by search | The old map had 4 of 8 coins that cannot be reached (see below) |
 | No checks | A 60-second "Show me" every session | Teacher and kid both know it landed |
 
-**A bug worth knowing about.** In the original Coin Quest, a jump reaches about 3.4 tiles high, but some of its platforms sat higher than any chain of jumps could reach, so 4 of the 8 coins were impossible to collect (an exhaustive search of every jump sequence confirms it, with the original's own gravity and jump values) and the "YOU WIN" screen could never appear. The new level in `s14_coin_quest.py` was verified by exhaustively simulating every jump sequence: all 12 coins are reachable. If kids design their own levels, rule of thumb: **at most 3 tiles up, at most 3 tiles across.**
+**A bug worth knowing about.** In the original Coin Quest, a jump reaches about 3.4 tiles high, but some of its platforms sat higher than any chain of jumps could reach, so 4 of the 8 coins were impossible to collect (an exhaustive search of every jump sequence confirms it, with the original's own gravity and jump values) and the "YOU WIN" screen could never appear. The new level in `s13_coin_quest.py` was verified by exhaustively simulating every jump sequence: all 12 coins are reachable. If kids design their own levels, rule of thumb: **at most 3 tiles up, at most 3 tiles across.**
 
 ## Credits & licence
 

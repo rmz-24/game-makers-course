@@ -22,16 +22,8 @@
 ```python
 print("Hello!")      # text: in quotes
 print(42)            # number: no quotes
-print("I am", 12)    # commas join things
+print("I am", 12)    # shows: I am 12
 print()              # an empty line
-```
-
-Screen shows:
-
-```text
-Hello!
-42
-I am 12
 ```
 
 </div>
@@ -70,32 +62,51 @@ print("Hello", name)
 
 The program **waits** until the player types and presses **Enter**. The answer goes in the box.
 
-**Watch out!** `input()` always gives back **text**, even when the player types a number. Use `int()` to turn it into a real number:
+**Watch out!** `input()` always gives back **text** (a `str`), even when the player types a number. Use `int()` to turn it into a real number (see box 5):
 
 ```python
 age = int(input("How old are you? "))
 print("Next year you will be", age + 1)
 ```
 
-| Text | Number |
+</div>
+
+<div class="card" markdown="1">
+
+## 5. Data types: what kind of thing?
+
+Every value has a **type**. The type decides what Python can do with it.
+
+| Type | What it is | Examples |
+|---|---|---|
+| `int` | a whole number | `1` &nbsp; `12` &nbsp; `-3` |
+| `float` | a number with a dot | `3.5` &nbsp; `0.25` |
+| `str` | text (a *string*) | `"1"` &nbsp; `"Sara"` |
+| `bool` | yes or no | `True` &nbsp; `False` |
+
+**Quotes make text.** `1` is a number. `"1"` is text that looks like a number.
+
+```python
+print(1 + 1)        # shows: 2  (maths)
+print("1" + "1")    # shows: 11 (glued)
+print(type("1"))    # shows: <class 'str'>
+```
+
+Change the type:
+
+| Code | Gives |
 |---|---|
-| `"7" + "3"` gives `"73"` | `7 + 3` gives `10` |
+| `int("7")` | `7` (text to number) |
+| `str(7)` | `"7"` (number to text) |
+| `int("abc")` | `ValueError`: not a number! |
 
 </div>
 
 <div class="card" markdown="1">
 
-## 5. Conditions: `if` / `elif` / `else`
+## 6. Conditions: `if` / `elif` / `else`
 
 The program **chooses a path**.
-
-```python
-password = input("Password: ")
-if password == "dragon":
-    print("Welcome!")
-else:
-    print("Wrong password")
-```
 
 ```python
 age = int(input("Age: "))
@@ -124,7 +135,7 @@ Python checks from the top and runs **only the first path that is true**.
 
 <div class="card" markdown="1">
 
-## 6. Loops: repeat
+## 7. Loops: repeat
 
 **`for`**: repeat a **known number** of times.
 
@@ -152,7 +163,7 @@ print("Welcome!")
 
 <div class="card" markdown="1">
 
-## 7. `import`: borrow a toolbox
+## 8. `import`: borrow a toolbox
 
 Python has **toolboxes** full of ready-made **tools** (called **methods**). `import` borrows a toolbox. Then you use a tool with a **dot**:
 
@@ -177,7 +188,7 @@ pet = random.choice(["cat", "dog"])
 
 <div class="card" markdown="1">
 
-## 8. Everything together: Guess the Number
+## 9. Everything together: Guess the Number
 
 ```python
 import random
@@ -202,7 +213,7 @@ while found == False:
 </div>
 <div class="card" markdown="1">
 
-## 9. My first game window (pygame)
+## 10. My first game window (pygame)
 
 ```python
 import pygame
@@ -236,7 +247,7 @@ pygame.quit()
 
 <div class="card" markdown="1">
 
-## 10. Red text? Read the LAST line
+## 11. Red text? Read the LAST line
 
 1. Read the **last line** of the red text. It names the problem.
 2. Find the **line number** (`line 4`). Look at that line and the one above it.
@@ -246,7 +257,7 @@ pygame.quit()
 | `SyntaxError` | a missing `"` `)` or `:` |
 | `NameError` | a typo or a capital letter: `Print`, `nme` |
 | `IndentationError` | the spaces at the start of a line are wrong |
-| `TypeError` | text and a number mixed: use `int()` |
+| `TypeError` | a `str` and an `int` mixed: use `int()` |
 | `ValueError` | `int()` got letters, like `int("abc")` |
 | `ModuleNotFoundError` | the toolbox is not installed |
 

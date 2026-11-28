@@ -8,14 +8,14 @@ import pygame
 
 pygame.init()
 
-WIDTH = 800
-HEIGHT = 600
+WIDTH = 1000
+HEIGHT = 1000
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("My First Window")
 clock = pygame.time.Clock()
 
 # A colour is three numbers: (Red, Green, Blue), each 0 to 255.
-SPACE_BLUE = (10, 10, 40)
+SPACE_BLUE = (100, 100, 40)
 ORANGE = (255, 160, 0)
 
 running = True
@@ -33,7 +33,7 @@ while running:
         radius = 40
 
     # 3. DRAW - paint the picture
-    screen.fill(SPACE_BLUE)
+    screen.fill((255, 90, 90)) 
     pygame.draw.circle(screen, ORANGE, mouse_pos, radius)
 
     pygame.display.flip()                    # show the picture

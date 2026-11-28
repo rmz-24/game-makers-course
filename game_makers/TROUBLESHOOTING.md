@@ -62,8 +62,9 @@ TypeError: unsupported operand type(s) for +: 'int' and 'str'
 
 | Problem | Fix |
 |---|---|
-| `ModuleNotFoundError: No module named 'pygame'` | Install it: Thonny → *Tools → Manage packages → pygame*. Or `pip install pygame`. |
-| `pygame.error: File is not a Windows BMP file` / "extended image format not available" | This PyGame build can't read PNGs (some builds for brand-new Python versions). Install the drop-in replacement: `pip install pygame-ce`. |
+| `ModuleNotFoundError: No module named 'pygame'` | Install it: Thonny → *Tools → Manage packages → pygame-ce*. Or `pip install pygame-ce`. |
+| `pygame.error: File is not a Windows BMP file` / "extended image format not available" | This PyGame build can't read PNGs (some builds for brand-new Python versions). Install the drop-in replacement: `pip uninstall pygame`, then `pip install pygame-ce`. |
+| `NotImplementedError: font module not available` / "circular import" on `pygame.font` | Plain `pygame` 2.6.1 on Python 3.14 was built without fonts. Same fix: `pip uninstall pygame`, then `pip install pygame-ce`. |
 | No sound, or `pygame.error: ALSA ...` / `mixer not initialized` | The computer has no audio device. The game still works: sound is optional. |
 | The window is tiny or huge | Screen scaling: lower `WIDTH`/`HEIGHT`, or change the display scale in system settings. |
 | Can't find the Shell | In Thonny: *View → Shell*. |

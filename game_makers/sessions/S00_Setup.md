@@ -10,10 +10,10 @@ Installing software is the most boring way to lose 40 minutes with a room of 8-y
 
 - Python 3.10 or newer from python.org (tick "Add Python to PATH" on Windows).
 - **Thonny** (thonny.org), the beginner editor. In Thonny: *View → Increase font size* until the text is big (16+ pt, so the projector and younger eyes can read it).
-- PyGame: Thonny menu *Tools → Manage packages → search `pygame` → Install*. Or in a terminal: `pip install pygame`.
+- PyGame: install **`pygame-ce`** (the community edition). Thonny menu *Tools → Manage packages → search `pygame-ce` → Install*. Or in a terminal: `pip install pygame-ce`. Code still says `import pygame`; nothing in the course changes.
 - Copy the `code/` folder onto each machine's desktop. Kids open files from there.
 
-> If the PNG test below fails with "File is not a Windows BMP file" or "extended image format not available", the PyGame build has no image support. Install `pygame-ce` instead (`pip install pygame-ce`); everything in this course works the same.
+> **Why not plain `pygame`?** On Python 3.14, `pip install pygame` (2.6.1) builds a version without fonts or PNG support. Games then crash with `font module not available` or "File is not a Windows BMP file". If a machine already has plain `pygame`, run `pip uninstall pygame`, then `pip install pygame-ce`. Don't install both.
 
 ## ⏱️ Plan
 

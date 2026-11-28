@@ -40,7 +40,7 @@ dirt_img = load("tile_dirt.png")
 TILE = 40
 
 # ---- A LEVEL WIDER THAN THE SCREEN (40 tiles, the screen shows 20) ----
-#   G = grass   D = dirt   c = coin   . = air
+#    G = grass   D = dirt   c = coin   . = air
 # Every platform is reachable. (We checked!)  Make your own!
 LEVEL = [
     "........................................",

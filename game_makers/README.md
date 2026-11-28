@@ -26,11 +26,14 @@ code/                  the answer files (checkpoints), the fill-in-the-blank cat
 ## Quick start (teacher)
 
 ```bash
-pip install pygame          # if PNGs fail to load, use:  pip install pygame-ce
+pip install pygame-ce       # recommended (required on Python 3.14+)
 cd code
 python s13_coin_quest.py    # try the finished platformer
 python s10_space_defender_final.py
+python s13_coin_quest_levels.py   # bonus: level menu, 5 levels and a boss fight
 ```
+
+Use `pygame-ce`, not plain `pygame`: plain `pygame` 2.6.1 has no ready-made build for Python 3.14, so pip compiles it without fonts or PNG support and the games crash on `pygame.font`. `pygame-ce` is a drop-in replacement: same `import pygame`, same code. If plain `pygame` is already installed, run `pip uninstall pygame` first.
 
 Run from inside `code/`: the games look for the `assets/` folder next to them. (Thonny does this automatically.)
 `python make_assets.py` rebuilds all the art and sounds if anything is missing.
@@ -97,7 +100,7 @@ Need to fit 20 hours? See "The 20-hour version" in `TEACHER_GUIDE.md`.
 | Coin Quest map | New map, checked by search | The old map had 4 of 8 coins that cannot be reached (see below) |
 | No checks | A 60-second "Show me" every session | Teacher and kid both know it landed |
 
-**A bug worth knowing about.** In the original Coin Quest, a jump reaches about 3.4 tiles high, but some of its platforms sat higher than any chain of jumps could reach, so 4 of the 8 coins were impossible to collect (an exhaustive search of every jump sequence confirms it, with the original's own gravity and jump values) and the "YOU WIN" screen could never appear. The new level in `s13_coin_quest.py` was verified by exhaustively simulating every jump sequence: all 12 coins are reachable. If kids design their own levels, rule of thumb: **at most 3 tiles up, at most 3 tiles across.**
+**A bug worth knowing about.** In the original Coin Quest, a jump reaches about 3.4 tiles high, but some of its platforms sat higher than any chain of jumps could reach, so 4 of the 8 coins were impossible to collect (an exhaustive search of every jump sequence confirms it, with the original's own gravity and jump values) and the "YOU WIN" screen could never appear. The new level in `s13_coin_quest.py` was verified by exhaustively simulating every jump sequence: all 12 coins are reachable. The same check was run on the 4 extra levels in the bonus `s13_coin_quest_levels.py` (springs and spikes included): all 62 of their coins are reachable too. If kids design their own levels, rule of thumb: **at most 3 tiles up, at most 3 tiles across.**
 
 ## Credits & licence
 

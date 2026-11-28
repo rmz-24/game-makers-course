@@ -118,6 +118,7 @@ Compare with `code/s13_coin_quest.py`.
 ## 🚀 What next?
 - **Space Defender:** power-ups, enemy types worth different points, a high score saved to a file, a title screen.
 - **Coin Quest:** enemies, moving platforms, a timer, multiple levels, a double jump, music.
+- **Bonus file:** `s13_coin_quest_levels.py` has a level menu, 5 levels, springs (`S`), spikes (`^`) and a boss fight against King Coin. Play it, then read how the boss works and change him (faster? more hearts? a different attack?).
 - **Both:** a menu, better art, your own idea for game #3.
 
 ## 📇 Cheat card

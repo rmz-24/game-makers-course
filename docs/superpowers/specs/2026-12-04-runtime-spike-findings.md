@@ -1,7 +1,7 @@
 # Runtime spike findings (Phase 0)
 
 **Date:** 2026-12-04
-**Status:** DRAFT. Questions 1-5 answered on a Windows laptop (headless Chromium and WebKit through Playwright). Real-device checks (Task 5) still to do.
+**Status:** FINAL. Questions 1-5 answered on a Windows laptop (headless Chromium and WebKit through Playwright). Real-device checks (Task 5) passed on 2026-12-04.
 **Plan:** `docs/superpowers/plans/2026-12-04-web-phase0-runtime-spike.md`
 
 ## Versions
@@ -58,7 +58,7 @@
 |---|---|---|---|
 | Laptop, localhost dev server, CDN, warm cache | 1.4-2.4 s | 1.5-2.7 s | 1.5-2.7 s |
 | Laptop, first run, cold cache | 5.1 s | 6.6 s | 6.6 s |
-| School wifi, each device, cold and warm | Task 5 | | |
+| Real devices (Task 5), on `https://pygame-with-ramzi.com` | Passed; per-device times not recorded | | |
 
 ## Decisions for Phase 1
 
@@ -76,8 +76,12 @@
 
 ## Device results (Task 5)
 
-To fill in.
+The teacher ran the device checklist (spike README, steps 1-9) on the deployed spike at `https://pygame-with-ramzi.com` (Hostinger, behind the Hostinger CDN, `crossOriginIsolated` true) and reported that the checks passed. Per-device details (device and browser names, load times, sound behaviour) were not recorded here.
+
+This covers the open points from questions 1, 2 and 6: the game runs smoothly on the devices, touch controls and FIRE work, text and sound pass, and `input()` works in the worker.
+
+PageSpeed on the same page (Lighthouse from Google's servers): performance 70 on mobile and desktop, 100 for accessibility, best practices and SEO. The remaining cost is Total Blocking Time (7.4 s mobile, 10.7 s desktop) from starting Pyodide at page open. Phase 1 loads Python on the first Run of a game instead (see the Phase 1 plan's Global Constraints).
 
 ## Go / no-go
 
-Provisional **GO**: every question passed on the laptop. Final answer after the device checks.
+**GO.** Every question passed on the laptop, and the real-device checks passed. Phase 1 can start with the decisions above.

@@ -76,7 +76,7 @@ The build fails loudly if a parser finds something it does not understand (a che
 - **Framework:** Astro, static output. Content pages (home, map, cheat sheets, glossary, lessons) are plain Astro pages. Interactive parts (Playground, lesson widgets) are React islands.
 - **Editor:** CodeMirror 6 with the Python language, a custom Night Arcade theme, and two extensions: starter-blank highlighting and error-line highlighting. Chosen over Monaco because Monaco does not work with phone keyboards.
 - **Python:** Pyodide (WebAssembly CPython) with the `pygame-ce` package, self-hosted under `/pyodide/` (only the core files and the packages the course needs), so school firewalls that block CDNs do not break it.
-- **Hosting:** Cloudflare Pages (free). Picked over GitHub Pages because it can set the `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy` headers through a `_headers` file, which the terminal runner needs (section 5).
+- **Hosting:** Hostinger shared hosting (already paid for), at `https://pygame-with-ramzi.com`. Apache sets the `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy` headers through `.htaccess`, which the terminal runner needs (section 5); the Phase 0 spike confirmed they reach the browser through the Hostinger CDN. CI publishes the built site to a `deploy` branch, and Hostinger's Git auto-deploy serves it. (Changed from Cloudflare Pages on 2026-12-04.)
 - **Storage:** IndexedDB through `idb-keyval`. Export/import as `.zip` with `fflate`.
 - **Styling:** CSS custom properties for the Night Arcade tokens (below), no CSS framework. Motion for lesson animations. At most two or three ReactBits/Eldora effects on the home page.
 
@@ -157,7 +157,7 @@ A throwaway page (not kept) that answers, on a real iPad or Android tablet and a
 2. Do `s08` (fonts), `s09` (images), `s10` (sound) and `s13_coin_quest_levels.py` (biggest file) run and look the same as desktop?
 3. Do synthetic key events from on-screen buttons reach `get_pressed()`?
 4. Does Stop always work, including on a loop with no `tick`?
-5. Does `input()` work in the worker under the COOP/COEP headers on Cloudflare Pages?
+5. Does `input()` work in the worker under the COOP/COEP headers on the real host (Hostinger)?
 6. How long does first load take on school wifi?
 
 Outcome: a short written go/no-go. If question 1 fails, the fallback is pygbag (it packages pygame programs for the web), and this spec gets revised before Phase 1.
@@ -244,5 +244,5 @@ type Settings  = { textSize: 's' | 'm' | 'l'; keyBar: boolean; teacherMode: bool
 ## 11. Open questions
 
 1. Should answer files be visible to students by default? (This spec assumes yes, labelled "answer"; teacher mode hides them per device.)
-2. Is a short custom domain wanted (for example `gamemakers.<something>`), or is the free `*.pages.dev` address fine?
+2. ~~Is a short custom domain wanted?~~ Decided 2026-12-04: `pygame-with-ramzi.com` (Hostinger free domain).
 3. Any school device or browser restrictions known in advance (blocked sites, managed Chromebooks, old iPads)?

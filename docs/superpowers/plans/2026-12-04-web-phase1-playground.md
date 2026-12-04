@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Ship the Game Makers website's Phase 1: home with course map, a Playground that runs every course file in the browser on computer, tablet and phone, starter mode, the error helper, local save with export/import, cheat sheets, glossary, deployed on Cloudflare Pages.
+**Goal:** Ship the Game Makers website's Phase 1: home with course map, a Playground that runs every course file in the browser on computer, tablet and phone, starter mode, the error helper, local save with export/import, cheat sheets, glossary, deployed on Hostinger at `https://pygame-with-ramzi.com`.
 
 **Architecture:** Static Astro site in a new `game-makers-web` repo with the course repo as a git submodule at `course/`. A build script turns course files into JSON and static files. Python runs in the browser with self-hosted Pyodide: pygame programs on the main thread drawing into a `<canvas>` after a line-preserving loop transform, text programs in a Web Worker with `SharedArrayBuffer` stdin. The Playground is a React island; everything else is plain Astro pages.
 
-**Tech Stack:** Astro (static), React, TypeScript, CodeMirror 6 (`codemirror`, `@codemirror/lang-python`, `@codemirror/autocomplete`), Pyodide + `pygame-ce`, `idb-keyval`, `fflate`, `lz-string`, `marked`, Fontsource, Vitest (+ `fake-indexeddb`), Playwright (+ `@axe-core/playwright`), `wrangler`, GitHub Actions.
+**Tech Stack:** Astro (static), React, TypeScript, CodeMirror 6 (`codemirror`, `@codemirror/lang-python`, `@codemirror/autocomplete`), Pyodide + `pygame-ce`, `idb-keyval`, `fflate`, `lz-string`, `marked`, Fontsource, Vitest (+ `fake-indexeddb`), Playwright (+ `@axe-core/playwright`), `@astrojs/sitemap`, GitHub Actions, Hostinger shared hosting (Apache, Git auto-deploy).
 
 **Spec:** `docs/superpowers/specs/2026-12-04-game-makers-web-design.md` (sections 1-5, 7-10; lessons, break-it, arcade, teacher mode and PWA are later phases)
 
@@ -16,9 +16,11 @@
 
 - Repo: `game-makers-web`, private, on GitHub under the same owner as `game-makers-course` (`rmz-24`). Course submodule at `course/`, URL `https://github.com/rmz-24/game-makers-course.git`. The course repo is never modified by this plan.
 - Git: commits authored by Ramzi only. Never add `Co-Authored-By`, "Generated with Claude Code", or any mention of Claude in commits, PRs or tags. The new repo's `CLAUDE.md` repeats this rule.
-- The new repo has a normal `.gitignore` (`node_modules/`, `dist/`, `.astro/`, `src/generated/`, `public/course/`, `public/pdf/`, `public/pyodide/`, `test-results/`, `playwright-report/`, `.wrangler/`).
+- The new repo has a normal `.gitignore` (`node_modules/`, `dist/`, `.astro/`, `src/generated/`, `public/course/`, `public/pdf/`, `public/pyodide/`, `test-results/`, `playwright-report/`).
 - Static output only. No server code, no accounts, no analytics, no third-party requests at runtime (fonts and Pyodide are self-hosted; this also keeps `Cross-Origin-Embedder-Policy: require-corp` working).
-- Headers on every path: `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: require-corp`.
+- Headers on every path: `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: require-corp`, `Cross-Origin-Resource-Policy: same-origin`. On Hostinger they come from `public/.htaccess` (Apache `mod_headers`, `Header always set`); the Phase 0 spike confirmed the Hostinger CDN passes them through and `crossOriginIsolated` is `true`.
+- Hosting: Hostinger shared hosting, website `pygame-with-ramzi.com` (SSL, Force HTTPS and the Hostinger CDN are already on). CI builds the site and force-pushes `dist/` as a single commit to the `deploy` branch of `game-makers-web`; Hostinger's Git auto-deploy copies that branch into `public_html`. No Hostinger credentials are stored in GitHub. The Phase 0 spike currently occupies this website: it is replaced in Task 13, after the spike's device checks are done.
+- Python loading: the home page and other content pages never load Pyodide. The Playground loads the game runtime on the first Run of a game file, not on page open (in Phase 0, loading at page open cost 7-12 s of Total Blocking Time in PageSpeed). The text-program worker may start loading in the background as soon as the Playground opens, because it does not block the page.
 - Design tokens (CSS custom properties in `src/styles/tokens.css`): `--bg #0B0B26`, `--surface #14143A`, `--surface-2 #1D1D4D`, `--line #2E2E66`, `--text #F2F3FF`, `--muted #A9AED6`, `--accent #00FF64`, `--coin #FFC83D`, `--danger #FF5C7A`, `--info #6CCBFF`.
 - Fonts: Bricolage Grotesque (headings), Inter (body), JetBrains Mono (code), Press Start 2P (logo and in-game labels only).
 - Text contrast at least 4.5:1, touch targets at least 44 px, sprites `image-rendering: pixelated`, all animation off under `prefers-reduced-motion: reduce`.
@@ -34,14 +36,14 @@
 - A program that calls `sys.exit()` or ends after `pygame.quit()` is a normal finish, not a red error. Test in Task 6.
 - `while True: print("hi")` in the terminal must not freeze the page, the terminal keeps at most 2000 lines, and Stop works within 1.5 s. Test in Task 7.
 - Student files with Windows line endings, tab indentation or accented letters in strings run exactly as typed, with correct line numbers. Test in Task 5.
-- Run pressed before Python has finished loading: the button is disabled and shows load progress, nothing is queued silently. Test in Task 11.
+- The first Run of a game file starts loading Python: the button turns into a disabled `Loading Python N%` and the file runs by itself when loading ends. Pressing Run again while loading does nothing, and nothing else is queued. A load failure shows an error card with a Try again button. Test in Task 11.
 
 ---
 
 ### Task 1: Create the repo and scaffold the site
 
 **Files:**
-- Create: `C:\Projects\game-makers-web\` with `package.json`, `astro.config.mjs`, `tsconfig.json`, `vitest.config.ts`, `playwright.config.ts`, `.gitignore`, `CLAUDE.md`, `README.md`, `public/_headers`, `src/styles/tokens.css`, `src/styles/global.css`, `src/layouts/Base.astro`, `src/pages/index.astro` (placeholder), `tests/unit/smoke.test.ts`
+- Create: `C:\Projects\game-makers-web\` with `package.json`, `astro.config.mjs`, `tsconfig.json`, `vitest.config.ts`, `playwright.config.ts`, `.gitignore`, `CLAUDE.md`, `README.md`, `public/.htaccess`, `public/robots.txt`, `public/llms.txt`, `src/styles/tokens.css`, `src/styles/global.css`, `src/layouts/Base.astro`, `src/pages/index.astro` (placeholder), `tests/unit/smoke.test.ts`
 - Move: `docs/superpowers/specs/2026-12-04-game-makers-web-design.md`, `docs/superpowers/specs/2026-12-04-runtime-spike-findings.md`, and both `docs/superpowers/plans/2026-12-04-web-*.md` from `game-makers-course` into the same paths in `game-makers-web` (copy, then delete from the course repo in one course-repo commit)
 
 **Interfaces:**
@@ -54,7 +56,7 @@ Expected: empty repo cloned at `C:\Projects\game-makers-web`.
 
 - [ ] **Step 2: Scaffold Astro with React and TypeScript strict**
 
-Run: `npm create astro@latest . -- --template minimal --typescript strict --install --no-git` then `npx astro add react --yes`. Install: `npm i codemirror @codemirror/lang-python @codemirror/autocomplete @codemirror/view @codemirror/state idb-keyval fflate lz-string marked pyodide @fontsource-variable/bricolage-grotesque @fontsource-variable/inter @fontsource-variable/jetbrains-mono @fontsource/press-start-2p` and `npm i -D vitest fake-indexeddb tsx @playwright/test @axe-core/playwright wrangler`. Pin the installed versions exactly in `package.json` (no `^`). The `pyodide` npm version must equal the Pyodide version named in the spike findings.
+Run: `npm create astro@latest . -- --template minimal --typescript strict --install --no-git` then `npx astro add react --yes`. Run `npx astro add sitemap --yes`. Install: `npm i codemirror @codemirror/lang-python @codemirror/autocomplete @codemirror/view @codemirror/state idb-keyval fflate lz-string marked pyodide @fontsource-variable/bricolage-grotesque @fontsource-variable/inter @fontsource-variable/jetbrains-mono @fontsource/press-start-2p` and `npm i -D vitest fake-indexeddb tsx @playwright/test @axe-core/playwright`. Pin the installed versions exactly in `package.json` (no `^`). The `pyodide` npm version must equal the Pyodide version named in the spike findings.
 
 - [ ] **Step 3: Add the submodule**
 
@@ -63,16 +65,23 @@ Expected: `course/game_makers/README.md` exists.
 
 - [ ] **Step 4: Config files**
 
-- `astro.config.mjs`: `output: 'static'`, React integration, `vite.server.headers` and `vite.preview.headers` = the two COOP/COEP headers.
-- `public/_headers`: `/*` with the two headers.
+- `astro.config.mjs`: `site: 'https://pygame-with-ramzi.com'`, `output: 'static'`, `trailingSlash: 'ignore'`, React and sitemap integrations (sitemap filter drops `/test/` and `/unsupported`), `vite.server.headers` and `vite.preview.headers` = the three cross-origin headers.
+- `public/.htaccess` (Apache on Hostinger; copied into `dist/` by the build):
+  - `<IfModule mod_headers.c>`: `Header always set` for the three cross-origin headers; `Cache-Control "public, max-age=31536000, immutable"` for files under `/_astro/` (hashed names), via `<If "%{REQUEST_URI} =~ m#^/_astro/#">`.
+  - `AddType application/wasm .wasm`, `AddType audio/wav .wav`; `<FilesMatch "\.py$"> ForceType text/plain </FilesMatch>` so course files are never run.
+  - `Options -Indexes`; `ErrorDocument 404 /404.html`.
+  - `mod_rewrite`: `www.pygame-with-ramzi.com` → `https://pygame-with-ramzi.com` (301), then HTTP → HTTPS (301), as in the spike's `.htaccess`.
+- `public/robots.txt`: `User-agent: *`, `Allow: /`, `Disallow: /test/`, `Sitemap: https://pygame-with-ramzi.com/sitemap-index.xml`.
+- `public/llms.txt`: a short plain-English description of the site (what the course is, the age range, that games run in the browser) and links to `/`, `/playground`, `/cheat-sheets`, `/glossary`, using full `https://pygame-with-ramzi.com/` URLs.
+- `Base.astro`: `description` becomes required (every page gets a meta description); emits `<link rel="canonical">` from `Astro.url` and `Astro.site`, and the favicon link.
 - `tokens.css`: the tokens from Global Constraints. `global.css`: `body { background: var(--bg); color: var(--text); font-family: 'Inter Variable', system-ui, sans-serif; }`, focus ring `outline: 3px solid var(--info)`, reduced-motion rule.
 - `CLAUDE.md`: the git authorship rule, "course content comes from the `course/` submodule; never edit it here", and the update command `git submodule update --remote course`.
-- `README.md`: setup (`git clone --recursive`, `npm ci`, `npm run dev`), how to update course content, deploy summary.
-- `playwright.config.ts`: `webServer` = `npm run build && npx wrangler pages dev dist --port 8788`, `baseURL: 'http://localhost:8788'`, projects `chromium` and `webkit`, plus `phone` (`devices['iPhone 13']` on webkit).
+- `README.md`: setup (`git clone --recursive`, `npm ci`, `npm run dev`), how to update course content, deploy summary (push to `main` → CI → `deploy` branch → Hostinger).
+- `playwright.config.ts`: `webServer` = `npm run build && npx astro preview --port 4321` (the preview server sends the cross-origin headers from `astro.config.mjs`; it does not read `.htaccess`, which the unit test below covers), `baseURL: 'http://localhost:4321'`, projects `chromium` and `webkit`, plus `phone` (`devices['iPhone 13']` on webkit).
 
 - [ ] **Step 5: Failing then passing smoke test**
 
-`tests/unit/smoke.test.ts`: `expect(readFileSync('public/_headers','utf8')).toContain('Cross-Origin-Embedder-Policy: require-corp')`. Run `npm test` before creating `_headers` (FAIL), after (PASS).
+`tests/unit/smoke.test.ts`: `const h = readFileSync('public/.htaccess','utf8')`; expect it to contain `Header always set Cross-Origin-Opener-Policy "same-origin"`, `Header always set Cross-Origin-Embedder-Policy "require-corp"`, `AddType application/wasm .wasm` and `ErrorDocument 404 /404.html`. Run `npm test` before creating `.htaccess` (FAIL), after (PASS).
 
 - [ ] **Step 6: Build**
 
@@ -504,7 +513,7 @@ test('error line cleared on edit', ...) // then insert text -> field value null
 
 Layout and behaviour follow the design canvas (Playground and both phone artboards) and spec section 7:
 - 900 px and wider: file list (236 px), editor, output panel (max 560 px). Below 900 px: tabs `Code` and `Output` (the `Lesson` tab arrives in Phase 2), file list in a drawer opened from the top bar.
-- Top bar: home link, file name (click to rename), session chip, starter chip `N blanks left` (only for files whose `origin` ends `_starter.py` while blanks remain), Reset (in-page confirm dialog, then source = course original), Run/Stop. Run is disabled until the needed runtime is ready and shows the load percent (game files wait for `getPyodide`; text files for the worker).
+- Top bar: home link, file name (click to rename), session chip, starter chip `N blanks left` (only for files whose `origin` ends `_starter.py` while blanks remain), Reset (in-page confirm dialog, then source = course original), Run/Stop. Game files: the first Run calls `getPyodide` (never called on page open), the button shows the load percent while disabled, and the file runs when loading ends. Text files: the worker starts loading when the Playground opens (off the main thread); Run is disabled with the load percent until the worker is ready.
 - Starter hint bar above the editor: `starterHints(origin source)` one at a time with a "next hint" button.
 - File list: My files (new, rename, duplicate, delete with confirm), Course files grouped by session (labels `fill in` / `answer`; `Mark session N done` toggles `setSessionProgress`), Assets thumbnails (tap copies `"assets/<name>"` and shows `Copied`), Export and Import buttons.
 - Output panel: tabs `Game window` / `Terminal`; Run picks the runner with `pickRunner`; game runs switch to Game window; errors and text programs switch to Terminal. Terminal keeps the last 2000 lines, has an input line when `input-request` arrives. ErrorCard shows `explain()`; with no match, shows the cleaned traceback and the "How to read a red error" three questions from `TROUBLESHOOTING.md` section 1. Hints show as yellow cards with this copy:
@@ -528,7 +537,8 @@ Layout and behaviour follow the design canvas (Playground and both phone artboar
 test('open a starter from the URL', ...)    // /playground?file=s05_move_the_ship_starter.py -> My files has 'move_the_ship.py'; chip text '4 blanks left'
 test('run a starter shows the blanks card', ...) // Run -> Terminal tab; card title 'You still have 4 blanks to fill'
 test('run an answer file plays', ...)       // ?file=s05_move_the_ship.py; Run; data-frames > 60 within 5 s; Stop -> run-status 'Stopped'
-test('run before ready is disabled', ...)   // route /pyodide/** with a 3 s delay; Run button disabled and text matches /Loading Python \d+%/
+test('python loads on first run, not on open', ...)   // count requests to /pyodide/**: none after opening /playground?file=s05_move_the_ship.py and waiting 3 s
+test('first run waits for python, then runs', ...)    // route /pyodide/** with a 3 s delay; press Run: button disabled, text matches /Loading Python \d+%/; press Run again (no effect); then data-frames > 0 without another press
 test('edits survive reload', ...)           // type a comment line; wait 600 ms; reload; text still there
 test('text program with input', ...)        // ?file=s02_password_demo.py; Run; type 'ramzi' + Enter in terminal input; terminal shows 'Welcome to the system'
 test('error card goes to line', ...)        // new file 'player = 1\nprint(plyer)'; Run; card mentions 'plyer'; click 'Go to line 2'; line 2 has class cm-gm-error-line
@@ -547,7 +557,7 @@ test('export then import', ...)             // Export downloads a .zip; clear st
 ### Task 12: Site pages
 
 **Files:**
-- Create: `src/components/Nav.astro`, `src/components/Footer.astro`, `src/components/CourseMap.tsx` (island: reads progress), `src/components/ContinueCard.tsx` (island), `src/components/MiniGame.astro`, `src/pages/index.astro` (replace placeholder), `src/pages/cheat-sheets.astro`, `src/components/CheatSheets.tsx` (island: tabs, search, Copy, Try it), `src/pages/glossary.astro`, `src/pages/help/errors.astro`, `src/components/ErrorPaste.tsx` (island), `src/pages/unsupported.astro`, `src/scripts/support-check.ts`
+- Create: `src/components/Nav.astro`, `src/components/Footer.astro`, `src/components/CourseMap.tsx` (island: reads progress), `src/components/ContinueCard.tsx` (island), `src/components/MiniGame.astro`, `src/pages/index.astro` (replace placeholder), `src/pages/cheat-sheets.astro`, `src/components/CheatSheets.tsx` (island: tabs, search, Copy, Try it), `src/pages/glossary.astro`, `src/pages/help/errors.astro`, `src/components/ErrorPaste.tsx` (island), `src/pages/unsupported.astro`, `src/pages/404.astro` (plain-English "page not found" with links to Home and Playground; built as `404.html` for `.htaccess`), `src/scripts/support-check.ts`
 - Test: `tests/e2e/pages.spec.ts`
 
 **Interfaces:**
@@ -596,17 +606,33 @@ Run: `npx playwright test` — Expected: all pass.
 
 - [ ] **Step 4: CI workflow (`.github/workflows/ci.yml`)**
 
-On push and pull request: checkout with `submodules: recursive` and `token: ${{ secrets.COURSE_REPO_TOKEN }}` (the course repo is private); Node from `.nvmrc` (`24`); `npm ci`; cache `public/pyodide` keyed on the `pyodide` version; `npm test`; `npx playwright install --with-deps chromium webkit`; `npx playwright test`. On push to `main` only, after tests pass: `npx wrangler pages deploy dist --project-name game-makers` with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets.
+On push and pull request: checkout with `submodules: recursive` and `token: ${{ secrets.COURSE_REPO_TOKEN }}` (the course repo is private); Node from `.nvmrc` (`24`); `npm ci`; cache `public/pyodide` keyed on the `pyodide` version; `npm test`; `npx playwright install --with-deps chromium webkit`; `npx playwright test`. Job `deploy`, on push to `main` only, `needs` the test job, `permissions: contents: write`: build again (or download the `dist` artifact from the test job), then publish `dist/` as one fresh commit on the `deploy` branch:
 
-- [ ] **Step 5: Secrets and Cloudflare project (the teacher does this; list exact steps in `README.md`)**
+```bash
+cd dist
+git init -q -b deploy
+git add -A
+git -c user.name="${{ github.actor }}" -c user.email="${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com" commit -q -m "Build for deploy ${{ github.sha }}"
+git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" deploy
+```
+
+The commit author is the person who pushed to `main` (Ramzi), with GitHub's no-reply address; no bot or tool name appears. Check that `dist/.htaccess` exists before pushing (fail the job if not). Hostinger's auto-deploy webhook then pulls `deploy` into `public_html` within about a minute.
+
+- [ ] **Step 5: Secrets and Hostinger Git deploy (the teacher does this; list exact steps in `README.md`)**
 
 1. GitHub: fine-grained personal access token with read-only Contents access to `game-makers-course` only, saved as `COURSE_REPO_TOKEN` in `game-makers-web` Actions secrets.
-2. Cloudflare: create Pages project `game-makers` (direct upload), an API token with "Cloudflare Pages: Edit", saved as `CLOUDFLARE_API_TOKEN`; account id saved as `CLOUDFLARE_ACCOUNT_ID`.
+2. Before switching the website: the Phase 0 device checks are finished and the findings are written. In hPanel, take a backup of `pygame-with-ramzi.com` (Files → Backups), then remove the spike's Git deployment (Advanced → Git) and empty `public_html`.
+3. hPanel → Websites → `pygame-with-ramzi.com` → Advanced → Git: generate the SSH key and add it to `game-makers-web` on GitHub as a read-only deploy key; create the repository link with `git@github.com:rmz-24/game-makers-web.git`, branch `deploy`, directory empty (the document root); turn on Auto Deployment and add the webhook URL hPanel shows to the GitHub repo (Settings → Webhooks, push events). Alternative with the Hostinger connector: `hosting_deploy` with `domain: pygame-with-ramzi.com`, `git: { repository: "rmz-24/game-makers-web", branch: "deploy" }`, `type: "static"`, once GitHub is connected to Hostinger in hPanel.
+4. Run the CI deploy job once (push to `main`), then use hPanel's Deploy button if the first pull did not start by itself.
 
 - [ ] **Step 6: Push and verify the deploy**
 
 Run: `git add -A && git commit -m "test: course smoke, layout and a11y checks; CI deploy" && git push`
-Expected: the Actions run is green; `https://game-makers.pages.dev` loads; in its console `crossOriginIsolated === true`; `/playground?file=s05_move_the_ship.py` runs.
+Expected: the Actions run is green and the `deploy` branch has one new commit; within about a minute `https://pygame-with-ramzi.com` serves the new site; `curl -sI https://pygame-with-ramzi.com/playground/` shows the three cross-origin headers; `https://www.pygame-with-ramzi.com/` and `http://pygame-with-ramzi.com/` redirect (301) to `https://pygame-with-ramzi.com/`; a missing page shows `404.html`; in the browser console `crossOriginIsolated === true`; `/playground?file=s05_move_the_ship.py` runs.
+
+- [ ] **Step 6b: PageSpeed and AI visibility check (the teacher runs PageSpeed in a normal browser)**
+
+The Hostinger CDN can answer headless Chrome with a 403 "Checking your browser" page, so local Lighthouse against the live site is unreliable: run https://pagespeed.web.dev for `/` and `/playground` on mobile and desktop. Targets: home performance at least 90; every page 100 for accessibility, best practices and SEO; Playground LCP under 2.5 s and CLS under 0.1 before Run is pressed. Check that `/robots.txt`, `/llms.txt` and `/sitemap-index.xml` return 200 and that every page has a meta description and a canonical link. Fix anything below target and deploy again.
 
 - [ ] **Step 7: Real-device check (with the teacher)**
 

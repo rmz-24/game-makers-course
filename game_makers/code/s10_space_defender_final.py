@@ -56,7 +56,7 @@ stars_far = load("stars_0.png")
 stars_near = load("stars_1.png")
 
 player = ship_frames[0].get_rect(midbottom=(WIDTH // 2, HEIGHT - 10))
-player_speed = 6
+player_speed = 4
 enemy_size = enemy_frames[0].get_width()
 
 anim_timer = 0

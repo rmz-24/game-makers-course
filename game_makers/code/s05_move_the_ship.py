@@ -19,7 +19,7 @@ SPACE_BLUE = (10, 10, 40)
 GREEN = (0, 255, 100)
 
 player = pygame.Rect(WIDTH // 2 - 30, HEIGHT - 80, 60, 40)
-player_speed = 6
+player_speed = 4
 
 running = True
 while running:
@@ -32,15 +32,15 @@ while running:
     # get_pressed() answers: "which keys are held down RIGHT NOW?"
     keys = pygame.key.get_pressed()
     if keys[pygame.K_LEFT]:
-        player.x = player.x - player_speed
+        player.y = player.y - player_speed
     if keys[pygame.K_RIGHT]:
-        player.x = player.x + player_speed
+        player.y = player.y + player_speed
 
     # stay on the screen!
-    if player.left < 0:
-        player.left = 0
-    if player.right > WIDTH:
-        player.right = WIDTH
+    if player.top < 0:
+        player.top = 0
+    if player.bottom > HEIGHT:
+        player.bottom = HEIGHT
 
     # ---- DRAW ----
     screen.fill(SPACE_BLUE)

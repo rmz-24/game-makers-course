@@ -30,7 +30,7 @@ pip install pygame-ce       # recommended (required on Python 3.14+)
 cd code
 python s13_coin_quest.py    # try the finished platformer
 python s10_space_defender_final.py
-python s13_coin_quest_levels.py   # bonus: level menu, 5 levels and a boss fight
+python s13_coin_quest_levels.py   # bonus: level menu, 6 levels and two bosses
 ```
 
 Use `pygame-ce`, not plain `pygame`: plain `pygame` 2.6.1 has no ready-made build for Python 3.14, so pip compiles it without fonts or PNG support and the games crash on `pygame.font`. `pygame-ce` is a drop-in replacement: same `import pygame`, same code. If plain `pygame` is already installed, run `pip uninstall pygame` first.

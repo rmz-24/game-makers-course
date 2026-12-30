@@ -113,7 +113,7 @@ Show the picture: `if on_ground: hero_frames[0] else: hero_frames[5]`. Compare w
 ## 🧑‍🏫 Teacher notes
 - **Give this session room.** It gets the biggest reaction of the whole course.
 - **If someone falls behind:** catch-up starter `s11_gravity_starter.py` (4 blanks: GRAVITY value, JUMP_POWER, `+`, `+`). If time is short, do jumping and leave flipping as a ⭐⭐.
-- **Stretch (for anyone ahead):** push on the arc: record `hero.y` each frame and plot it, or show that the jump height is `JUMP_POWER² / 2` roughly (136 px for -16, gravity 1).
+- **Stretch (for anyone ahead):** push on the arc: record `hero.y` each frame and plot it, or show that the jump height is roughly `JUMP_POWER² / 2` (128 px for -16, gravity 1). The real jump is 120 px, because gravity slows the hero before the first move.
 - **Why whole numbers?** A `Rect` stores integer positions. The original course used gravity 0.8 and needed a patch ("coyote time") for a flickering `on_ground` flag that its notes blamed on tiny fractional sinking into the floor. With whole numbers this version stays steady: standing still, `on_ground` is `True` on every single frame (tested). This is a teaching gift: *choose numbers that fit your tools.* ("Coyote time" is a ⭐⭐⭐ bonus in Session 12.)
 - **Common stumbles:** `hero_vy = 0` in the loop (gravity resets every frame), forgetting `on_ground = False` before the check, checking the floor *before* applying gravity.
 

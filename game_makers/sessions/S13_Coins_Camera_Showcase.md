@@ -91,7 +91,7 @@ Compare with `code/s13_coin_quest.py`.
 - ⭐⭐ Build a brand-new 40-column level with a pit and 8+ coins. Playtest it from start to YOU WIN.
 - ⭐⭐⭐ Add moving platforms, an enemy that patrols (`enemy.x += speed`, reverse at walls), or a timer. Or: hide a secret coin.
 
-**Design rule for beatable levels:** *at most 3 tiles up and 3 tiles across between platforms.* Always test your own level to the end.
+**Design rule for beatable levels:** *at most 3 tiles up and 3 tiles across between platforms, but only 2 across when it is 3 up.* Always test your own level to the end.
 
 ## 💥 Break it on purpose
 - Remove the `camera_x` clamps: the camera runs off the edge of the world and shows a blank sky.

@@ -114,7 +114,7 @@ Read it aloud in plain words: *"Move sideways. If I'm inside a block, push mysel
 
 ## 🌟 Make it yours
 - ⭐ Change the map: add platforms, holes, a staircase.
-- ⭐⭐ Design a **new level**. Rule: *platforms at most 3 tiles higher and at most 3 tiles away from the last one*, or nobody can reach them. Test it yourself!
+- ⭐⭐ Design a **new level**. Rule: *platforms at most 3 tiles higher and at most 3 tiles away from the last one (2 tiles away if 3 higher)*, or nobody can reach them. Test it yourself!
 - ⭐⭐⭐ **Coyote time:** let the player jump for a few frames after walking off a ledge (`ground_timer`). Or add a ladder tile or spikes (`^`).
 
 ## 💥 Break it on purpose

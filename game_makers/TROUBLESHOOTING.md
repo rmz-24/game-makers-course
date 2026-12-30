@@ -56,7 +56,7 @@ TypeError: unsupported operand type(s) for +: 'int' and 'str'
 | The hero can't jump | `on_ground` is `False`. Did you set it to `True` when landing? Is the jump inside `KEYDOWN`? |
 | The camera shows empty sky | Check the `camera_x` limits (not below 0, not above `LEVEL_WIDTH - WIDTH`). |
 | The hero walks off the screen but the world stays | You forgot to subtract `camera_x` when drawing the hero. |
-| An unbeatable level | Platforms too high/far. **At most 3 tiles up and 3 tiles across.** |
+| An unbeatable level | Platforms too high/far. **At most 3 tiles up and 3 tiles across, but only 2 across when it is 3 up.** |
 
 ## 4. Setup problems
 
